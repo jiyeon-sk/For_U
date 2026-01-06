@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gift 🎁</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+html, body { width:100%; overflow:hidden; }
+body { min-height:100vh; background:linear-gradient(135deg,#ff9a9e,#fad0c4); display:flex; justify-content:center; align-items:center; color:white; transition:background 2s ease, opacity 2s ease; }
+.card { width:90%; max-width:420px; padding:28px; border-radius:20px; backdrop-filter:blur(14px); background:rgba(255,255,255,0.18); text-align:center; z-index:2; }
+h1 { font-size:1.6rem; margin-bottom:12px; }
+#countdown { font-size:2.4rem; margin:12px 0; }
+.heart { font-size:4rem; animation:beat 1s infinite; margin:16px 0; display:none; }
+@keyframes beat { 0%,100%{transform:scale(1);} 50%{transform:scale(1.25);} }
+button { margin-top:14px; padding:14px 22px; font-size:1rem; border-radius:30px; border:none; background:white; color:#ff5f7e; font-weight:bold; cursor:pointer; }
+.choice { display:flex; gap:12px; justify-content:center; position:relative; display:none; }
+#question { margin-top:10px; font-size:0.9rem; display:none; }
+#goodboy { opacity:0; font-size:1rem; margin-top:10px; transition:opacity 0.5s; }
+#msg { text-align:left; font-size:0.95rem; line-height:1.6; margin-top:20px; white-space:pre-wrap; max-height:260px; overflow-y:auto; padding-right:6px; scrollbar-width:none; display:none; }
+#msg::-webkit-scrollbar { display:none; }
+#secretBtn { display:none; margin-top:14px; }
+.tap { position:fixed; bottom:14px; width:100%; text-align:center; font-size:0.75rem; opacity:0; color:rgba(255,255,255,0.8); transition:opacity 1s; cursor:pointer; display:none; }
+.fall { position:fixed; top:-10%; font-size:1.2rem; animation:fall linear infinite; opacity:0.8; pointer-events:none; }
+@keyframes fall { to { transform: translateY(120vh); } }
+#cakeScene { position:fixed; inset:0; background:linear-gradient(135deg,#ffd1dc,#ffe6f0); display:flex; flex-direction:column; justify-content:center; align-items:center; color:#ff5f7e; display:none; }
+.cakeWrap { position:relative; font-size:120px; }
+.candle { position:absolute; top:-34px; left:50%; transform:translateX(-50%); font-size:48px; cursor:pointer; }
+.smoke { position:absolute; font-size:28px; animation:smoke 2s ease forwards; }
+@keyframes smoke { from{opacity:1;transform:translateY(0)} to{opacity:0;transform:translateY(-80px);} }
+.signature { margin-top:20px; text-align:left; opacity:0; transition:opacity 1s ease; display:none; }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h1>Happy Birthday  
+	생신 축축 아빠🎂</h1>
+  <div id="countdown">3</div>
+
+  <div class="heart" id="heart">❤️</div>
+
+  <p id="question">아빠 내 생일 선물 사줄거야?? 
+	엄.. 크리스마스선물? 그건 그거고 이건 이거지~ 그치?</p>
+  <div id="choice" class="choice">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <div id="goodboy">역시 후후ㅎ  😎</div>
+  <button id="secretBtn">여기 클릭해서 내 비밀 선물 봐보이소 🎁</button>
+
+  <div id="msg"></div>
+  <div id="signature" class="signature">
+    From,<br> 지연지연이가
+  </div>
+</div>
+
+<div id="tap" class="tap"> 다음 서프라이즈 보고 싶어? 여기 탭! 🎂</div>
+
+<div id="cakeScene">
+  <div class="cakeWrap">
+    <div class="candle" id="candle">🕯️</div>🎂
+  </div>
+  <p id="cakeText">소원을 빌고 초를 클릭해서 꺼보이소</p>
+</div>
+
+<script>
+let count=3;
+const cd=document.getElementById("countdown");
+const heart=document.getElementById("heart");
+const question=document.getElementById("question");
+const choice=document.getElementById("choice");
+const goodboy=document.getElementById("goodboy");
+const secretBtn=document.getElementById("secretBtn");
+
+/* countdown 3-2-1 후 하트+질문+선택지 등장 */
+const timer=setInterval(()=>{
+  count--;
+  cd.textContent=count;
+  if(count===0){
+    clearInterval(timer);
+    cd.textContent="🎉";
+    heart.style.display="block";
+    question.style.display="block";
+    choice.style.display="flex";
+  }
+},1000);
+
+/* falling hearts & flowers */ function spawn(symbol){ const el = document.createElement("div"); el.className="fall"; el.textContent=symbol; el.style.left = Math.random()*100+"vw"; el.style.animationDuration = 6 + Math.random()*6 + "s"; document.body.appendChild(el); setTimeout(()=>el.remove(),12000); } setInterval(()=>spawn("❤️"),500); setInterval(()=>spawn("🌸"),800);
+
+/* no button run away */
+const noBtn=document.getElementById("noBtn");
+const card=document.getElementById("card");
+function runAway(){
+  const r=card.getBoundingClientRect();
+  noBtn.style.position="absolute";
+  noBtn.style.left=Math.random()*(r.width-90)+"px";
+  noBtn.style.top=Math.random()*(r.height-60)+"px";
+}
+noBtn.addEventListener("mouseenter",runAway);
+noBtn.addEventListener("click",runAway);
+
+/* yes button -> 굳보이 잠깐 등장 후 사라짐 + Secret 버튼 등장 */
+const yesBtn=document.getElementById("yesBtn");
+yesBtn.onclick=()=>{
+  goodboy.style.opacity="1";
+  setTimeout(()=>{
+    goodboy.style.opacity="0";
+    heart.style.display="none";
+    question.style.display="none";
+    choice.style.display="none";
+    setTimeout(()=>secretBtn.style.display="inline-block",500);
+  },1000);
+};
+
+/* secret message typing */
+const msg=document.getElementById("msg");
+const signature=document.getElementById("signature");
+const tap=document.getElementById("tap");
+const cakeScene=document.getElementById("cakeScene");
+const candle=document.getElementById("candle");
+const cakeText=document.getElementById("cakeText");
+
+const text=`아빠  생일 축하축하 
+나 이거 엄청 열심히 만든거야 ㅋㅋ 
+그니깐 끝까지 다 봐라 알겠지?
+시작!
+엄.. 일단 솔직히 까놓고 말하면
+아빠 생일이래서 편지 쓸려고 했는데 솔직히 뭐라 써야 할지 모르겠음 ㅋㅋ
+그래서 그냥 생각나는 거 적는다 이해 부탁~~ 아자쓰!
+
+일단 나중에 내가 커서 돈 좀 벌면
+엄마는 한옥에 가둬 놓고
+아빠는 롤스로이스 하나 사서 거기에 가둬 놓을게 ㅇㅇ
+이건 꼭 그럴 거임 ㅇㅇ
+근데 둘다 거기서 탈출은 못함 ㅇㅇ
+
+그리고 내가 아무리 바빠도
+1년에 술은 최소 5~6잔은 같이 마셔 줄게 ㅋ
+아빠 그게 Dream 이랬으니깐~
+저번에 꼼장어 집에서 옆 테이블 보고
+부러워서 거의 죽으려 하던 거 다 기억하죠 ㅇㅇ
+속으로 “나도 저런 딸 있으면…” 이러고 있었잖아
+아니 대놓고 그렇게 말했잖아 ㅋㅋㅋ
+
+대신 조건 있음.
+나 있는 데로 아빠가 올 때도 있어야 함.
+난 한국 시렁 ㅋ
+비행기 표는 내가 보내줄게 Firstclass로 후ㅎ 
+내가 능력 되는데 그정도도 못 하겠냐만은 ㅋ
+
+쨌든 장난이고 ㅋㅋ
+그래도 이쯤에서 감성끼고 말하자면
+아빠, 내 아빠 해줘서 고마붜ㅓ
+음 그러고 보니 또
+이제 내가 성인 될 때까지
+아빠 생일도 한 번 남았네
+시간 왤케 빠르냐 엄마가 시간이 빠르게 느껴지면 늙은 거랬는데
+사실 난 고1때 부터 그렇게 느꼈긴 하지만 ㅋ
+
+나 키운다고 고생 많았다~
+내가 말은 안 해도
+모르는 것 같아 보여도 
+다 안다. 진짜로. 아니 반대로, 어떻게 모르겠어 ㅋㅋ
+내가 먹고 싶다 하면 어떻게든 챙겨주려고 하고
+내가 하고 싶거나 가지고 싶다면 어떻게 해서든 해주려고 하잖아~ 엉? ㅋㅋ
+괜히 쿨한 척하는 것도 다 티 났음
+
+내가 아빠한테, 아빠 노력에 모르거나 무심한 거 아니니까
+괜히 내가 그거 모르고 언덕에 망아지처럼 날뛰어도 혼자 섭섭해하지 말고
+뭐 막말로! 아빠가 내 생일도 모르잖아 ㅋㅋ
+ㅋㅋㅋㅋㅋㅋㅋㅋ
+
+쨌든 아빠,
+아빠는 적어도 내 인생에서 악연은 아님.
+아닌가… 악연인가? ㅋㅋ
+그건 아직 보류
+
+Anyway, 생신 축하드리고
+앞길은 꽃길이길~
+아빠 내 아빠 해줘서 고맙 ㅋ 
+I love you다 이 아빠야 ❤️`;
+
+secretBtn.onclick = ()=>{
+  msg.style.display="block";
+  secretBtn.style.display="none";
+  let i=0;
+  function type(){
+    msg.textContent+=text[i];
+    i++;
+    if(i<text.length) setTimeout(type,40);
+    else endScene();
+  }
+  type();
+};
+
+function endScene(){
+  // 편지 끝난 후 서명 fade-in
+  signature.style.display="block";
+  signature.style.opacity="0";
+  setTimeout(()=>signature.style.opacity="1",50);
+  tap.style.display="block";
+  setTimeout(()=>tap.style.opacity="1",50);
+}
+
+// tap -> 케이크 씬
+tap.onclick=()=>{
+  card.remove();
+  tap.remove();
+  cakeScene.style.display="flex";
+};
+
+// candle -> 불 끄기
+candle.onclick=()=>{
+  candle.textContent="💨";
+  const s=document.createElement("div");
+  s.className="smoke";
+  s.textContent="☁️";
+  document.querySelector(".cakeWrap").appendChild(s);
+  setTimeout(()=>cakeText.textContent="Happy Birthday 다시 한번 생신축하드려용 🎉",2000);
+  setTimeout(()=>document.body.style.opacity="0",4000);
+};
+</script>
+
+</body>
+</html>
